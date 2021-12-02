@@ -38,6 +38,8 @@ The whole thing relies on an async runtime, currently tokio. It used to use `asy
 * Server task - owns the `Server` object and processes incoming messages from client connections and network sync.
 * Connection tasks - one task per listener, and one per connection, both for clients and network sync. These feed messages via channels into the two above main tasks.
 
+In general, each object that represents a moving part - the server, the event log, a listener, a connection, etc., is owned by its own task. Data passes between these tasks via objects sent over channels.
+
 # Writing various pieces
 
 ## Network state
